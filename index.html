@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Good Morning & Juma Mubarak - For My Best Buddy</title>
+<meta name="claude:search" content="An interactive Juma Mubarak greeting card in Roman Urdu with four swipeable pages: a door that opens, a cosy tea scene, flowers with appreciation, and a fountain with closing duas. The sender can type their friend's name into the card. Soft pink and gold floral look, like an e-greeting card.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+:root{--pink:#f48fb1;--deep-pink:#c2185b;--cream:#fffdf7;--gold:#d4af37;--text:#4a3f46;--bg:linear-gradient(135deg,#fde2e8 0%,#fff8ec 50%,#e8f4f8 100%);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:linear-gradient(135deg,#2a1a22 0%,#2a2420 50%,#1a252b 100%)}}
+:root[data-theme="dark"]{--bg:linear-gradient(135deg,#2a1a22 0%,#2a2420 50%,#1a252b 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Quicksand',system-ui,sans-serif;background:var(--bg);min-height:100%;display:flex;justify-content:center;align-items:center;padding:16px;color:var(--text);overflow-x:hidden}
+.card-wrapper{width:100%;max-width:430px;height:760px;max-height:88vh;position:relative;border-radius:28px;box-shadow:0 24px 60px rgba(180,120,140,.28),0 0 0 6px rgba(255,255,255,.75);overflow:hidden;background:var(--cream)}
+.page{position:absolute;inset:0;padding:28px 24px 86px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transform:translateY(18px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);overflow-y:auto}
+.page.active{opacity:1;pointer-events:auto;transform:none;z-index:2}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petal{position:absolute;top:-20px;width:12px;height:12px;background:radial-gradient(circle at 30% 30%,#ffd1dc,#f48fb1);border-radius:60% 40% 70% 30%/50% 60% 40% 50%;opacity:.7;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0) translateX(0);opacity:0}15%{opacity:.8}85%{opacity:.7}100%{transform:translateY(800px) rotate(360deg) translateX(40px);opacity:0}}
+.buddy-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1.5px solid var(--gold);color:var(--deep-pink);padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:10px;cursor:pointer;box-shadow:0 4px 12px rgba(212,175,55,.18);z-index:3}
+.name-edit{display:none;gap:6px;margin-bottom:10px;z-index:3}
+.name-edit.show{display:flex}
+.name-edit input{border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;width:150px;color:var(--text);background:#fff}
+.name-edit button{border:none;background:var(--deep-pink);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+#page1{background:linear-gradient(180deg,#fff0f5 0%,#fffdf5 55%,#f0f9f4 100%)}
+.door-overlay{position:absolute;inset:0;z-index:20;display:flex;perspective:1200px;cursor:pointer}
+.door-overlay.opened{pointer-events:none}
+.door-half{width:50%;height:100%;background:linear-gradient(160deg,#f8d7e3 0%,#f1b6cb 60%,#e598b4 100%);border:3px solid var(--gold);position:relative;transition:transform 1.25s cubic-bezier(.25,.8,.25,1),opacity .8s ease .8s;box-shadow:inset 0 0 30px rgba(255,255,255,.45);display:flex;align-items:center}
+.door-left{transform-origin:left center;justify-content:flex-end}
+.door-right{transform-origin:right center;justify-content:flex-start}
+.door-panel-decor{position:absolute;top:12%;bottom:12%;left:18%;right:18%;border:2px solid rgba(255,255,255,.7);border-radius:120px 120px 18px 18px;background:rgba(255,255,255,.12)}
+.door-knob{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3b0,#c9a227);margin:0 14px;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+.door-cta{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:25;background:rgba(255,255,255,.94);border:2px solid var(--gold);color:var(--deep-pink);padding:14px 24px;border-radius:999px;font:700 1rem 'Quicksand',sans-serif;box-shadow:0 10px 30px rgba(194,24,91,.22);cursor:pointer;animation:pulse 2s infinite;transition:opacity .4s;white-space:nowrap}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.door-overlay.opened .door-left{transform:rotateY(-108deg);opacity:0}
+.door-overlay.opened .door-right{transform:rotateY(108deg);opacity:0}
+.door-overlay.opened .door-cta{opacity:0;pointer-events:none}
+.script-title{font-family:'Dancing Script',cursive;font-size:2.3rem;color:var(--deep-pink);line-height:1.15;margin:6px 0 4px;z-index:2}
+.subtitle{font-size:1.05rem;font-weight:700;color:#9e6b21;letter-spacing:.5px;margin-bottom:14px;z-index:2}
+.glass-box{background:rgba(255,255,255,.84);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:16px 18px;margin:8px 0;width:100%;box-shadow:0 10px 24px rgba(180,120,140,.12);z-index:2}
+.arabic{font-family:'Amiri',serif;font-size:1.35rem;color:#6d4c41;line-height:1.8;direction:rtl;margin-bottom:6px}
+.roman-urdu{font-size:.92rem;line-height:1.6;color:var(--text)}
+#page2{background:linear-gradient(180deg,#fff8e7 0%,#f1f8e9 100%)}
+.tea-scene{margin:8px 0 14px;position:relative;height:110px;display:flex;align-items:flex-end;justify-content:center}
+.cup{width:78px;height:54px;background:#fff;border:3px solid #d7b89c;border-radius:8px 8px 34px 34px;position:relative;box-shadow:0 8px 18px rgba(160,120,90,.2)}
+.cup::after{content:"";position:absolute;right:-18px;top:8px;width:16px;height:24px;border:3px solid #d7b89c;border-left:none;border-radius:0 14px 14px 0}
+.saucer{position:absolute;bottom:-8px;width:112px;height:12px;background:#fff;border:2px solid #d7b89c;border-radius:50%}
+.steam{position:absolute;top:6px;width:8px;height:36px;border-left:3px solid rgba(212,175,55,.5);border-radius:50%;animation:rise 2.4s ease-in-out infinite}
+.steam:nth-child(1){left:46%}.steam:nth-child(2){left:52%;animation-delay:.7s}.steam:nth-child(3){left:58%;animation-delay:1.4s}
+@keyframes rise{0%{transform:translateY(14px) scaleY(.7);opacity:0}50%{opacity:.9}100%{transform:translateY(-20px) scaleY(1.2);opacity:0}}
+.highlight-chip{display:inline-block;background:#fff3e0;color:#b26a00;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:10px;z-index:2}
+#page3{background:linear-gradient(180deg,#fce4ec 0%,#f3e5f5 55%,#fff5f8 100%)}
+.floral-row{font-size:2.1rem;letter-spacing:6px;margin:4px 0 10px;animation:gentleFloat 3s ease-in-out infinite}
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.praise-list{text-align:left;list-style:none;margin-top:8px}
+.praise-list li{padding:7px 0;border-bottom:1px dashed rgba(194,24,91,.18);font-size:.93rem;line-height:1.45}
+.praise-list li:last-child{border-bottom:none}
+#page4{background:linear-gradient(180deg,#e3f2fd 0%,#fce4ec 52%,#fff8e1 100%)}
+.fountain-box{position:relative;width:150px;height:110px;margin:6px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.water-jet{width:6px;height:44px;background:linear-gradient(to top,rgba(100,181,246,.9),rgba(255,255,255,.95));border-radius:6px;animation:jetPulse 1.6s ease-in-out infinite}
+@keyframes jetPulse{0%,100%{height:40px;opacity:.85}50%{height:50px;opacity:1}}
+.droplet{position:absolute;width:7px;height:7px;background:#90caf9;border-radius:50%;top:22px;animation:splash 1.4s ease-out infinite}
+.droplet.left{left:52px;animation-delay:.1s}
+.droplet.right{right:52px;animation:splashRight 1.4s ease-out .4s infinite}
+@keyframes splash{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(-24px,34px) scale(.4);opacity:0}}
+@keyframes splashRight{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(24px,34px) scale(.4);opacity:0}}
+.basin{width:130px;height:24px;background:linear-gradient(180deg,#b3e5fc,#e1f5fe);border:3px solid #f48fb1;border-radius:0 0 60px 60px;box-shadow:0 8px 16px rgba(100,181,246,.25);position:relative}
+.basin-flowers{position:absolute;bottom:-10px;width:160px;left:-15px;display:flex;justify-content:space-between;font-size:1.4rem}
+.nav-bar{position:absolute;bottom:0;left:0;right:0;height:70px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-top:1px solid rgba(212,175,55,.25);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:15}
+.nav-btn{background:linear-gradient(135deg,#f48fb1,#ec407a);color:#fff;border:none;padding:9px 18px;border-radius:999px;font:700 .88rem 'Quicksand',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(236,64,122,.28)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#f8bbd0;cursor:pointer;transition:transform .2s,background .2s}
+.dot.active{background:var(--deep-pink);transform:scale(1.25)}
+</style>
+</head>
+<body>
+<div class="card-wrapper">
+  <div class="petals" id="petals"></div>
+
+  <section class="page active" id="page1">
+    <div class="door-overlay" id="doorOverlay" onclick="openDoor()">
+      <div class="door-half door-left"><div class="door-panel-decor"></div><div class="door-knob"></div></div>
+      <div class="door-half door-right"><div class="door-panel-decor"></div><div class="door-knob"></div></div>
+      <button class="door-cta" type="button">Tap to Open the Door 🌸</button>
+    </div>
+    <div class="buddy-badge" onclick="toggleEdit()" title="Tap to change name">💖 For <span class="buddy-name">Best Buddy</span> ✏️</div>
+    <div class="name-edit" id="nameEdit">
+      <input id="nameInput" type="text" maxlength="30" placeholder="Apni Best Buddy ka naam" />
+      <button type="button" onclick="saveName()">OK</button>
+    </div>
+    <h1 class="script-title">Good Morning &<br>Juma Mubarak</h1>
+    <p class="subtitle">✨ Ek Pyari Si Subha Ka Aaghaz ✨</p>
+    <div class="glass-box">
+      <div class="arabic">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ</div>
+      <p class="roman-urdu"><strong>Durood Shareef:</strong> Is mubarak Juma ke din apne din ka aaghaz Allah ki rehmat aur pyare Nabi ﷺ par Durood bhej kar karein.</p>
+    </div>
+    <div class="glass-box">
+      <p class="roman-urdu"><strong>Subha Ki Dua:</strong><br>Ya Allah! Aaj ki subha mere <span class="buddy-name">Best Buddy</span> ke liye sakoon, barkat, sehat aur haseen khushiyon ka paigham ban kar aaye. Ameen 🤲</p>
+    </div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="highlight-chip">☀️ Ek Nayi Aur Pursakoon Subha</div>
+    <div class="tea-scene"><div class="steam"></div><div class="steam"></div><div class="steam"></div><div class="cup"></div><div class="saucer"></div></div>
+    <h2 class="script-title">Aaj Ka Din<br>Bohat Acha Guzre!</h2>
+    <div class="glass-box">
+      <p class="roman-urdu">Garam chai ki pyali, subha ki halki dhoop aur dil mein ek pyari si umeed...<br><br><strong>Ek Achi Baat:</strong><br>Chhoti chhoti khushiyon ko mehsoos karna seekh lein—kyunki sukoon bari cheezon mein nahi, balkay ek saaf dil aur meethi muskurahat mein hota hai. ✨</p>
+    </div>
+    <div class="glass-box">
+      <p class="roman-urdu">Aaj jitni bhi koshishein karein, Allah un mein asani aur kamyabi de. Keep smiling, <span class="buddy-name">Best Buddy</span>! 😊</p>
+    </div>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="highlight-chip">🌷 Phoolon Ke Saath Tareef</div>
+    <div class="floral-row">🌸 🌹 🌷 💐 🌸</div>
+    <h2 class="script-title">Kitni Khaas Ho Tum,<br><span class="buddy-name">Best Buddy</span>!</h2>
+    <div class="glass-box">
+      <ul class="praise-list">
+        <li>🌺 <strong>Dil Ki Saaf:</strong> Tumhari saadgi aur achhai har kisi ko apna bana leti hai.</li>
+        <li>🌸 <strong>Positive Energy:</strong> Jahan tum hoti ho, wahan ka mahaul khud-ba-khud khushgawar ho jata hai.</li>
+        <li>🌷 <strong>Best Girl Buddy:</strong> Musibat ho ya khushi, tumhari dosti ek haseen tohfa hai.</li>
+        <li>🌹 <strong>Hamesha Khush Raho:</strong> Tum jaisi pyari insaan duniya ki har khoobsurat cheez deserve karti hai!</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="page4">
+    <div class="highlight-chip">⛲ Happy Ending & Duayein</div>
+    <div class="fountain-box">
+      <div class="droplet left"></div><div class="droplet right"></div><div class="water-jet"></div>
+      <div class="basin"><div class="basin-flowers"><span>🌷</span><span>🌸</span><span>🌹</span></div></div>
+    </div>
+    <h2 class="script-title">Hamesha Aabad &<br>Khush Raho!</h2>
+    <div class="glass-box">
+      <p class="roman-urdu"><strong>Dil Se Duayein:</strong><br>Allah <span class="buddy-name">Best Buddy</span> ko hamesha apni hifazat mein rakhe, tumhari zindagi mein is fountain ki tarah kabhi na rukne wali khushiyan aur sukoon barsata rahe. ✨<br><br>Har dua qabool ho, har qadam par kamyabi mile, aur chehre ki yeh pyari si muskurahat kabhi kam na ho. <strong>Ameen Summa Ameen!</strong> 🤲💖</p>
+    </div>
+    <p class="subtitle" style="margin-top:8px">— Happy Juma Mubarak Once Again! —</p>
+  </section>
+
+  <nav class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Back</button>
+    <div class="dots" id="dots">
+      <span class="dot active" onclick="goToPage(0)"></span><span class="dot" onclick="goToPage(1)"></span><span class="dot" onclick="goToPage(2)"></span><span class="dot" onclick="goToPage(3)"></span>
+    </div>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+  </nav>
+</div>
+<script>
+const pages=document.querySelectorAll('.page'),dots=document.querySelectorAll('.dot'),prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn');
+let current=0;
+function openDoor(){document.getElementById('doorOverlay').classList.add('opened')}
+function showPage(i){current=Math.max(0,Math.min(pages.length-1,i));
+ pages.forEach((p,n)=>p.classList.toggle('active',n===current));
+ dots.forEach((d,n)=>d.classList.toggle('active',n===current));
+ prevBtn.disabled=current===0;nextBtn.disabled=current===pages.length-1;
+ nextBtn.textContent=current===pages.length-1?'Done 💖':'Next →'}
+function changePage(d){if(current===0&&d===1)openDoor();showPage(current+d)}
+function goToPage(i){if(i>0)openDoor();showPage(i)}
+function toggleEdit(){const e=document.getElementById('nameEdit');e.classList.toggle('show');if(e.classList.contains('show'))document.getElementById('nameInput').focus()}
+function saveName(){const v=document.getElementById('nameInput').value.trim();
+ if(v)document.querySelectorAll('.buddy-name').forEach(el=>{el.textContent=v});
+ document.getElementById('nameEdit').classList.remove('show')}
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName();e.stopPropagation()});
+const pc=document.getElementById('petals');
+for(let i=0;i<16;i++){const p=document.createElement('div');p.className='petal';
+ p.style.left=Math.random()*100+'%';p.style.animationDuration=(6+Math.random()*7)+'s';p.style.animationDelay=(Math.random()*6)+'s';pc.appendChild(p)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});
+</script>
+</body>
+</html>
